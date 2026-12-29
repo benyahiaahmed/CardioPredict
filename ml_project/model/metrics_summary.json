@@ -1,0 +1,950 @@
+{
+  "eda": {
+    "raw_rows": 303,
+    "clean_rows": 302,
+    "duplicates_removed": 1,
+    "num_features": 13,
+    "missing_values_total": 0,
+    "missing_by_column": {
+      "age": 0,
+      "sex": 0,
+      "cp": 0,
+      "trtbps": 0,
+      "chol": 0,
+      "fbs": 0,
+      "restecg": 0,
+      "thalachh": 0,
+      "exng": 0,
+      "oldpeak": 0,
+      "slp": 0,
+      "caa": 0,
+      "thall": 0,
+      "output": 0
+    },
+    "target_distribution": {
+      "0": 138,
+      "1": 164
+    },
+    "o2_saturation": {
+      "rows": 3586,
+      "min": 96.5,
+      "max": 99.6,
+      "mean": 98.24,
+      "note": "Série univariée de saturation en oxygène (3586 mesures sans identifiant patient), non alignable directement avec les 303 dossiers cliniques de heart.csv."
+    },
+    "feature_stats": {
+      "age": {
+        "label": "Âge (ans)",
+        "type": "Continue (int)",
+        "dtype": "int64",
+        "min": 29.0,
+        "mean": 54.42,
+        "median": 55.5,
+        "max": 77.0,
+        "std": 9.05
+      },
+      "sex": {
+        "label": "Sexe (1=Homme, 0=Femme)",
+        "type": "Binaire",
+        "dtype": "int64",
+        "min": 0.0,
+        "mean": 0.68,
+        "median": 1.0,
+        "max": 1.0,
+        "std": 0.47
+      },
+      "cp": {
+        "label": "Type de douleur thoracique (0-3)",
+        "type": "Catégorielle ordinale",
+        "dtype": "int64",
+        "min": 0.0,
+        "mean": 0.96,
+        "median": 1.0,
+        "max": 3.0,
+        "std": 1.03
+      },
+      "trtbps": {
+        "label": "Pression artérielle au repos (mm Hg)",
+        "type": "Continue (int)",
+        "dtype": "int64",
+        "min": 94.0,
+        "mean": 131.6,
+        "median": 130.0,
+        "max": 200.0,
+        "std": 17.56
+      },
+      "chol": {
+        "label": "Cholestérol sérique (mg/dl)",
+        "type": "Continue (int)",
+        "dtype": "int64",
+        "min": 126.0,
+        "mean": 246.5,
+        "median": 240.5,
+        "max": 564.0,
+        "std": 51.75
+      },
+      "fbs": {
+        "label": "Glycémie à jeun > 120 mg/dl (1=Oui)",
+        "type": "Binaire",
+        "dtype": "int64",
+        "min": 0.0,
+        "mean": 0.15,
+        "median": 0.0,
+        "max": 1.0,
+        "std": 0.36
+      },
+      "restecg": {
+        "label": "ECG au repos (0-2)",
+        "type": "Catégorielle",
+        "dtype": "int64",
+        "min": 0.0,
+        "mean": 0.53,
+        "median": 1.0,
+        "max": 2.0,
+        "std": 0.53
+      },
+      "thalachh": {
+        "label": "Fréquence cardiaque max atteinte (bpm)",
+        "type": "Continue (int)",
+        "dtype": "int64",
+        "min": 71.0,
+        "mean": 149.57,
+        "median": 152.5,
+        "max": 202.0,
+        "std": 22.9
+      },
+      "exng": {
+        "label": "Angine induite par l'exercice (1=Oui)",
+        "type": "Binaire",
+        "dtype": "int64",
+        "min": 0.0,
+        "mean": 0.33,
+        "median": 0.0,
+        "max": 1.0,
+        "std": 0.47
+      },
+      "oldpeak": {
+        "label": "Dépression du segment ST (mm)",
+        "type": "Continue (float)",
+        "dtype": "float64",
+        "min": 0.0,
+        "mean": 1.04,
+        "median": 0.8,
+        "max": 6.2,
+        "std": 1.16
+      },
+      "slp": {
+        "label": "Pente du segment ST (0-2)",
+        "type": "Catégorielle ordinale",
+        "dtype": "int64",
+        "min": 0.0,
+        "mean": 1.4,
+        "median": 1.0,
+        "max": 2.0,
+        "std": 0.62
+      },
+      "caa": {
+        "label": "Nombre de vaisseaux majeurs (0-4)",
+        "type": "Discrète (int)",
+        "dtype": "int64",
+        "min": 0.0,
+        "mean": 0.72,
+        "median": 0.0,
+        "max": 4.0,
+        "std": 1.01
+      },
+      "thall": {
+        "label": "Thalassémie (0-3)",
+        "type": "Catégorielle",
+        "dtype": "int64",
+        "min": 0.0,
+        "mean": 2.31,
+        "median": 2.0,
+        "max": 3.0,
+        "std": 0.61
+      }
+    },
+    "correlations_with_output": {
+      "cp": 0.4321,
+      "thalachh": 0.42,
+      "slp": 0.3439,
+      "restecg": 0.1349,
+      "fbs": -0.0268,
+      "chol": -0.0814,
+      "trtbps": -0.1463,
+      "age": -0.2215,
+      "sex": -0.2836,
+      "thall": -0.3431,
+      "caa": -0.409,
+      "oldpeak": -0.4291,
+      "exng": -0.4356
+    }
+  },
+  "evaluation": {
+    "split": {
+      "train_size": 241,
+      "test_size": 61,
+      "test_ratio": 0.2,
+      "stratified": true,
+      "random_state": 42
+    },
+    "selected_model": "Random Forest",
+    "models_comparison": [
+      {
+        "name": "Random Forest",
+        "params": "n_estimators=100, max_depth=3, criterion='gini', random_state=42",
+        "justification": "Ensemble d'arbres de décision réduisant la variance et capturant les interactions non linéaires entre variables cliniques.",
+        "cv_accuracy_mean": 0.8424,
+        "cv_accuracy_std": 0.0749,
+        "test_accuracy": 0.8197,
+        "precision": 0.775,
+        "recall": 0.9394,
+        "f1_score": 0.8493,
+        "roc_auc": 0.9134,
+        "confusion_matrix": [
+          [
+            19,
+            9
+          ],
+          [
+            2,
+            31
+          ]
+        ]
+      },
+      {
+        "name": "K-Nearest Neighbors (KNN)",
+        "params": "StandardScaler + n_neighbors=11, metric='euclidean'",
+        "justification": "Modèle non paramétrique basé sur la proximité clinique des patients après normalisation StandardScaler.",
+        "cv_accuracy_mean": 0.8011,
+        "cv_accuracy_std": 0.0432,
+        "test_accuracy": 0.8197,
+        "precision": 0.775,
+        "recall": 0.9394,
+        "f1_score": 0.8493,
+        "roc_auc": 0.8869,
+        "confusion_matrix": [
+          [
+            19,
+            9
+          ],
+          [
+            2,
+            31
+          ]
+        ]
+      },
+      {
+        "name": "Arbre de Décision",
+        "params": "criterion='entropy', max_depth=5, random_state=42",
+        "justification": "Modèle interprétable produisant des règles de décision cliniques explicites.",
+        "cv_accuracy_mean": 0.7717,
+        "cv_accuracy_std": 0.0648,
+        "test_accuracy": 0.8361,
+        "precision": 0.7805,
+        "recall": 0.9697,
+        "f1_score": 0.8649,
+        "roc_auc": 0.8241,
+        "confusion_matrix": [
+          [
+            19,
+            9
+          ],
+          [
+            1,
+            32
+          ]
+        ]
+      },
+      {
+        "name": "Régression Logistique",
+        "params": "StandardScaler + C=1.0, max_iter=1000",
+        "justification": "Modèle linéaire probabiliste de référence pour l'estimation des odds-ratios.",
+        "cv_accuracy_mean": 0.8134,
+        "cv_accuracy_std": 0.0653,
+        "test_accuracy": 0.7869,
+        "precision": 0.7632,
+        "recall": 0.8788,
+        "f1_score": 0.8169,
+        "roc_auc": 0.8647,
+        "confusion_matrix": [
+          [
+            19,
+            9
+          ],
+          [
+            4,
+            29
+          ]
+        ]
+      }
+    ],
+    "feature_importances": {
+      "cp": 0.2139,
+      "thall": 0.1509,
+      "caa": 0.1301,
+      "oldpeak": 0.1268,
+      "thalachh": 0.1014,
+      "exng": 0.0964,
+      "slp": 0.0631,
+      "age": 0.039,
+      "chol": 0.0283,
+      "trtbps": 0.0218,
+      "sex": 0.0161,
+      "restecg": 0.0094,
+      "fbs": 0.0029
+    },
+    "roc_curves": {
+      "Random Forest": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.1071,
+          0.1071,
+          0.2143,
+          0.2143,
+          0.25,
+          0.25,
+          0.2857,
+          0.2857,
+          0.3929,
+          0.3929,
+          0.4286,
+          0.4286,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0303,
+          0.6364,
+          0.6364,
+          0.697,
+          0.697,
+          0.8788,
+          0.8788,
+          0.9091,
+          0.9091,
+          0.9394,
+          0.9394,
+          0.9697,
+          0.9697,
+          1.0,
+          1.0
+        ],
+        "auc": 0.9134
+      },
+      "K-Nearest Neighbors (KNN)": {
+        "fpr": [
+          0.0,
+          0.0714,
+          0.0714,
+          0.0714,
+          0.2143,
+          0.3214,
+          0.3929,
+          0.5,
+          0.5714,
+          0.7143,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.303,
+          0.6667,
+          0.7273,
+          0.8485,
+          0.9394,
+          0.9697,
+          0.9697,
+          0.9697,
+          1.0,
+          1.0
+        ],
+        "auc": 0.8869
+      },
+      "Arbre de Décision": {
+        "fpr": [
+          0.0,
+          0.1071,
+          0.25,
+          0.25,
+          0.25,
+          0.3214,
+          0.3214,
+          0.4643,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.4848,
+          0.5758,
+          0.6667,
+          0.697,
+          0.8788,
+          0.9697,
+          0.9697,
+          1.0
+        ],
+        "auc": 0.8241
+      },
+      "Régression Logistique": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0714,
+          0.0714,
+          0.1071,
+          0.1071,
+          0.1429,
+          0.1429,
+          0.25,
+          0.25,
+          0.2857,
+          0.2857,
+          0.3214,
+          0.3214,
+          0.3571,
+          0.3571,
+          0.6786,
+          0.6786,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0303,
+          0.303,
+          0.303,
+          0.6364,
+          0.6364,
+          0.6667,
+          0.6667,
+          0.697,
+          0.697,
+          0.7879,
+          0.7879,
+          0.8182,
+          0.8182,
+          0.8788,
+          0.8788,
+          0.9697,
+          0.9697,
+          1.0,
+          1.0
+        ],
+        "auc": 0.8647
+      }
+    },
+    "residuals": [
+      {
+        "index": 0,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.2551,
+        "residual": -0.2551
+      },
+      {
+        "index": 1,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.364,
+        "residual": -0.364
+      },
+      {
+        "index": 2,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.0908,
+        "residual": -0.0908
+      },
+      {
+        "index": 3,
+        "y_true": 0,
+        "y_pred": 1,
+        "prob": 0.6511,
+        "residual": -0.6511
+      },
+      {
+        "index": 4,
+        "y_true": 0,
+        "y_pred": 1,
+        "prob": 0.5742,
+        "residual": -0.5742
+      },
+      {
+        "index": 5,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.2594,
+        "residual": -0.2594
+      },
+      {
+        "index": 6,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.9003,
+        "residual": 0.0997
+      },
+      {
+        "index": 7,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.3604,
+        "residual": -0.3604
+      },
+      {
+        "index": 8,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.792,
+        "residual": 0.208
+      },
+      {
+        "index": 9,
+        "y_true": 0,
+        "y_pred": 1,
+        "prob": 0.6116,
+        "residual": -0.6116
+      },
+      {
+        "index": 10,
+        "y_true": 1,
+        "y_pred": 0,
+        "prob": 0.4002,
+        "residual": 0.5998
+      },
+      {
+        "index": 11,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.5898,
+        "residual": 0.4102
+      },
+      {
+        "index": 12,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.2252,
+        "residual": -0.2252
+      },
+      {
+        "index": 13,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.7606,
+        "residual": 0.2394
+      },
+      {
+        "index": 14,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.7977,
+        "residual": 0.2023
+      },
+      {
+        "index": 15,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.7301,
+        "residual": 0.2699
+      },
+      {
+        "index": 16,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.8241,
+        "residual": 0.1759
+      },
+      {
+        "index": 17,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.6028,
+        "residual": 0.3972
+      },
+      {
+        "index": 18,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.7297,
+        "residual": 0.2703
+      },
+      {
+        "index": 19,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.6086,
+        "residual": 0.3914
+      },
+      {
+        "index": 20,
+        "y_true": 0,
+        "y_pred": 1,
+        "prob": 0.7212,
+        "residual": -0.7212
+      },
+      {
+        "index": 21,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.3177,
+        "residual": -0.3177
+      },
+      {
+        "index": 22,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.8834,
+        "residual": 0.1166
+      },
+      {
+        "index": 23,
+        "y_true": 0,
+        "y_pred": 1,
+        "prob": 0.7075,
+        "residual": -0.7075
+      },
+      {
+        "index": 24,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.7877,
+        "residual": 0.2123
+      },
+      {
+        "index": 25,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.1691,
+        "residual": -0.1691
+      },
+      {
+        "index": 26,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.4365,
+        "residual": -0.4365
+      },
+      {
+        "index": 27,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.6568,
+        "residual": 0.3432
+      },
+      {
+        "index": 28,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.3714,
+        "residual": -0.3714
+      },
+      {
+        "index": 29,
+        "y_true": 1,
+        "y_pred": 0,
+        "prob": 0.4633,
+        "residual": 0.5367
+      },
+      {
+        "index": 30,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.3293,
+        "residual": -0.3293
+      },
+      {
+        "index": 31,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.8584,
+        "residual": 0.1416
+      },
+      {
+        "index": 32,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.6653,
+        "residual": 0.3347
+      },
+      {
+        "index": 33,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.1986,
+        "residual": -0.1986
+      },
+      {
+        "index": 34,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.1813,
+        "residual": -0.1813
+      },
+      {
+        "index": 35,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.589,
+        "residual": 0.411
+      },
+      {
+        "index": 36,
+        "y_true": 0,
+        "y_pred": 1,
+        "prob": 0.5434,
+        "residual": -0.5434
+      },
+      {
+        "index": 37,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.8028,
+        "residual": 0.1972
+      },
+      {
+        "index": 38,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.7921,
+        "residual": 0.2079
+      },
+      {
+        "index": 39,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.5617,
+        "residual": 0.4383
+      },
+      {
+        "index": 40,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.491,
+        "residual": -0.491
+      },
+      {
+        "index": 41,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.8371,
+        "residual": 0.1629
+      },
+      {
+        "index": 42,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.9,
+        "residual": 0.1
+      },
+      {
+        "index": 43,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.7357,
+        "residual": 0.2643
+      },
+      {
+        "index": 44,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.3428,
+        "residual": -0.3428
+      },
+      {
+        "index": 45,
+        "y_true": 0,
+        "y_pred": 1,
+        "prob": 0.5193,
+        "residual": -0.5193
+      },
+      {
+        "index": 46,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.7406,
+        "residual": 0.2594
+      },
+      {
+        "index": 47,
+        "y_true": 0,
+        "y_pred": 1,
+        "prob": 0.6154,
+        "residual": -0.6154
+      },
+      {
+        "index": 48,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.5297,
+        "residual": 0.4703
+      },
+      {
+        "index": 49,
+        "y_true": 0,
+        "y_pred": 1,
+        "prob": 0.7281,
+        "residual": -0.7281
+      },
+      {
+        "index": 50,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.4809,
+        "residual": -0.4809
+      },
+      {
+        "index": 51,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.8779,
+        "residual": 0.1221
+      },
+      {
+        "index": 52,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.5779,
+        "residual": 0.4221
+      },
+      {
+        "index": 53,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.1152,
+        "residual": -0.1152
+      },
+      {
+        "index": 54,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.8794,
+        "residual": 0.1206
+      },
+      {
+        "index": 55,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.9005,
+        "residual": 0.0995
+      },
+      {
+        "index": 56,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.8302,
+        "residual": 0.1698
+      },
+      {
+        "index": 57,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.5847,
+        "residual": 0.4153
+      },
+      {
+        "index": 58,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.0895,
+        "residual": -0.0895
+      },
+      {
+        "index": 59,
+        "y_true": 0,
+        "y_pred": 0,
+        "prob": 0.3075,
+        "residual": -0.3075
+      },
+      {
+        "index": 60,
+        "y_true": 1,
+        "y_pred": 1,
+        "prob": 0.8899,
+        "residual": 0.1101
+      }
+    ],
+    "classification_report_text": "                   precision    recall  f1-score   support\n\nRisque faible (0)       0.90      0.68      0.78        28\n Risque élevé (1)       0.78      0.94      0.85        33\n\n         accuracy                           0.82        61\n        macro avg       0.84      0.81      0.81        61\n     weighted avg       0.83      0.82      0.82        61\n"
+  },
+  "features_schema": {
+    "age": {
+      "label": "Âge (ans)",
+      "type": "Continue (int)",
+      "min": 29,
+      "max": 77
+    },
+    "sex": {
+      "label": "Sexe (1=Homme, 0=Femme)",
+      "type": "Binaire",
+      "min": 0,
+      "max": 1
+    },
+    "cp": {
+      "label": "Type de douleur thoracique (0-3)",
+      "type": "Catégorielle ordinale",
+      "min": 0,
+      "max": 3
+    },
+    "trtbps": {
+      "label": "Pression artérielle au repos (mm Hg)",
+      "type": "Continue (int)",
+      "min": 94,
+      "max": 200
+    },
+    "chol": {
+      "label": "Cholestérol sérique (mg/dl)",
+      "type": "Continue (int)",
+      "min": 126,
+      "max": 564
+    },
+    "fbs": {
+      "label": "Glycémie à jeun > 120 mg/dl (1=Oui)",
+      "type": "Binaire",
+      "min": 0,
+      "max": 1
+    },
+    "restecg": {
+      "label": "ECG au repos (0-2)",
+      "type": "Catégorielle",
+      "min": 0,
+      "max": 2
+    },
+    "thalachh": {
+      "label": "Fréquence cardiaque max atteinte (bpm)",
+      "type": "Continue (int)",
+      "min": 71,
+      "max": 202
+    },
+    "exng": {
+      "label": "Angine induite par l'exercice (1=Oui)",
+      "type": "Binaire",
+      "min": 0,
+      "max": 1
+    },
+    "oldpeak": {
+      "label": "Dépression du segment ST (mm)",
+      "type": "Continue (float)",
+      "min": 0.0,
+      "max": 6.2
+    },
+    "slp": {
+      "label": "Pente du segment ST (0-2)",
+      "type": "Catégorielle ordinale",
+      "min": 0,
+      "max": 2
+    },
+    "caa": {
+      "label": "Nombre de vaisseaux majeurs (0-4)",
+      "type": "Discrète (int)",
+      "min": 0,
+      "max": 4
+    },
+    "thall": {
+      "label": "Thalassémie (0-3)",
+      "type": "Catégorielle",
+      "min": 0,
+      "max": 3
+    }
+  }
+}

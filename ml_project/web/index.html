@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioPredict — Prédiction de Crise Cardiaque (API Flask)</title>
+  <link rel="stylesheet" href="/web/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">CardioPredict</div>
+      <div class="subtitle">Mini-Projet Machine Learning — ISI Kef · API Flask</div>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <section class="panel form-panel">
+      <div class="panel-header">
+        <h1>Paramètres cliniques du patient</h1>
+        <div class="preset-bar">
+          <button type="button" class="btn-secondary" data-preset="low">Profil faible risque</button>
+          <button type="button" class="btn-secondary" data-preset="high">Profil haut risque</button>
+          <button type="button" id="resetBtn" class="btn-secondary">Réinitialiser</button>
+        </div>
+      </div>
+
+      <form id="predictForm" novalidate>
+        <div class="form-grid">
+          <label>
+            <span>Âge (ans) <small>[18 – 110]</small></span>
+            <input type="number" name="age" min="18" max="110" step="1" value="54" required />
+          </label>
+          <label>
+            <span>Sexe biologique</span>
+            <select name="sex">
+              <option value="1" selected>1 — Homme</option>
+              <option value="0">0 — Femme</option>
+            </select>
+          </label>
+          <label>
+            <span>Douleur thoracique (cp)</span>
+            <select name="cp">
+              <option value="0">0 — Angine typique</option>
+              <option value="1">1 — Angine atypique</option>
+              <option value="2" selected>2 — Douleur non angineuse</option>
+              <option value="3">3 — Asymptomatique</option>
+            </select>
+          </label>
+          <label>
+            <span>Pression artérielle (trtbps, mm Hg) <small>[70 – 250]</small></span>
+            <input type="number" name="trtbps" min="70" max="250" step="1" value="135" required />
+          </label>
+          <label>
+            <span>Cholestérol sérique (chol, mg/dl) <small>[100 – 600]</small></span>
+            <input type="number" name="chol" min="100" max="600" step="1" value="240" required />
+          </label>
+          <label>
+            <span>Glycémie à jeun &gt; 120 mg/dl (fbs)</span>
+            <select name="fbs">
+              <option value="0" selected>0 — Non (&le; 120 mg/dl)</option>
+              <option value="1">1 — Oui (&gt; 120 mg/dl)</option>
+            </select>
+          </label>
+          <label>
+            <span>ECG au repos (restecg)</span>
+            <select name="restecg">
+              <option value="0">0 — Normal</option>
+              <option value="1" selected>1 — Anomalie ST-T</option>
+              <option value="2">2 — Hypertrophie ventriculaire</option>
+            </select>
+          </label>
+          <label>
+            <span>Fréquence cardiaque max (thalachh, bpm) <small>[50 – 230]</small></span>
+            <input type="number" name="thalachh" min="50" max="230" step="1" value="168" required />
+          </label>
+          <label>
+            <span>Angine induite par l'exercice (exng)</span>
+            <select name="exng">
+              <option value="0" selected>0 — Non</option>
+              <option value="1">1 — Oui</option>
+            </select>
+          </label>
+          <label>
+            <span>Dépression ST (oldpeak, mm) <small>[0.0 – 10.0]</small></span>
+            <input type="number" name="oldpeak" min="0" max="10" step="0.1" value="0.4" required />
+          </label>
+          <label>
+            <span>Pente du segment ST (slp)</span>
+            <select name="slp">
+              <option value="0">0 — Descendante</option>
+              <option value="1">1 — Plate</option>
+              <option value="2" selected>2 — Ascendante</option>
+            </select>
+          </label>
+          <label>
+            <span>Vaisseaux majeurs colorés (caa)</span>
+            <select name="caa">
+              <option value="0" selected>0 vaisseau</option>
+              <option value="1">1 vaisseau</option>
+              <option value="2">2 vaisseaux</option>
+              <option value="3">3 vaisseaux</option>
+              <option value="4">4 vaisseaux</option>
+            </select>
+          </label>
+          <label>
+            <span>Thalassémie (thall)</span>
+            <select name="thall">
+              <option value="0">0 — Indéterminé</option>
+              <option value="1">1 — Défaut fixe</option>
+              <option value="2" selected>2 — Normal</option>
+              <option value="3">3 — Défaut réversible</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submitBtn" class="btn-primary">Lancer la prédiction</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel result-panel">
+      <h2>Résultat de l'analyse</h2>
+      <div id="errorBox" class="alert-error hidden"></div>
+      <div id="resultBox" class="result-content">
+        <p class="muted">Renseignez les paramètres cliniques à gauche et cliquez sur <strong>Lancer la prédiction</strong> pour interroger l'API Flask (<code>POST /predict</code>).</p>
+      </div>
+      <div class="json-inspector">
+        <h3>Réponse JSON brute de l'API</h3>
+        <pre id="rawJson">{}</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>

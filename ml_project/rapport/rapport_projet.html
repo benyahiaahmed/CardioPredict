@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapport Mini-Projet Machine Learning — Prédiction de Crise Cardiaque (ISI Kef)</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      line-height: 1.55;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+      font-size: 14px;
+    }
+    .print-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 28px;
+    }
+    .print-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @media print {
+      .print-bar { display: none; }
+      body { padding: 0; }
+      h2 { page-break-after: avoid; }
+      figure, table { page-break-inside: avoid; }
+    }
+    .cover-header {
+      border: 1px solid #cbd5e1;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      background: #f8fafc;
+    }
+    .cover-grid {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #334155;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 23px; margin: 0 0 6px; color: #0f172a; text-align: center; }
+    .subtitle { text-align: center; color: #475569; margin: 0; font-size: 14px; }
+    h2 {
+      font-size: 17px;
+      color: #0369a1;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 5px;
+      margin-top: 28px;
+      margin-bottom: 12px;
+    }
+    h3 { font-size: 14.5px; color: #0f172a; margin-top: 16px; margin-bottom: 8px; }
+    p, li { color: #1e293b; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 12.5px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+    }
+    th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+    tr.highlight { background: #f0f9ff; font-weight: 600; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    code { padding: 1px 5px; font-size: 12.5px; }
+    pre {
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    figure { margin: 18px 0; text-align: center; }
+    figure img { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 6px; }
+    figcaption { font-size: 12px; color: #475569; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span>Rapport officiel — Prêt à imprimer ou exporter en PDF</span>
+    <button class="print-btn" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+  </div>
+
+  <div class="cover-header">
+    <div class="cover-grid">
+      <div><strong>Institut Supérieur d'Informatique du Kef</strong><br />Département d'Informatique</div>
+      <div style="text-align:center;"><strong>Matière : Machine Learning</strong><br />Enseignante : Raouia BOUABDALLAH</div>
+      <div style="text-align:right;"><strong>Filière L3</strong><br />AU : 2025-2026</div>
+    </div>
+    <h1>Mini-Projet Machine Learning : Prédiction de Crise Cardiaque</h1>
+    <p class="subtitle">Construction, Évaluation et Déploiement d'un Modèle de Classification avec API Flask et Application Web</p>
+  </div>
+
+  <h2>1. Introduction et objectif du projet</h2>
+  <p>
+    Les maladies cardiovasculaires figurent parmi les premières causes de mortalité dans le monde. Disposer d'un outil d'aide à la décision capable d'estimer le risque d'accident cardiaque à partir d'indicateurs cliniques simples constitue un enjeu majeur de prévention médicale.
+  </p>
+  <p>
+    Ce mini-projet vise à concevoir une solution complète de Machine Learning de bout en bout, depuis l'analyse exploratoire des données jusqu'au déploiement d'une API REST et d'une interface web interactive en français :
+  </p>
+  <ul>
+    <li>Exploration, audit de qualité et visualisation statistique du jeu de données clinique (Pandas, NumPy, Seaborn, Matplotlib).</li>
+    <li>Entraînement et comparaison de modèles de classification supervisée avec Scikit-learn (<code>Random Forest</code>, <code>KNN</code>, <code>Arbre de Décision</code>, <code>Régression Logistique</code>).</li>
+    <li>Évaluation complète via exactitude, précision, rappel, F1-score, aire sous la courbe ROC (AUC), matrice de confusion et graphique résiduel.</li>
+    <li>Sérialisation du pipeline via Joblib, déploiement sous forme d'API REST Python avec Flask et réalisation d'une application web cliente via <code>fetch()</code>.</li>
+  </ul>
+
+  <h2>2. Description du jeu de données</h2>
+  <h3>2.1 Audit, prétraitement et répartition des classes</h3>
+  <p>
+    Le jeu de données principal (<code>heart.csv</code>) rassemble initialement <strong>303 dossiers patients</strong> décrits par <strong>13 variables cliniques</strong> et une variable cible binaire <code>output</code> (<code>0</code> = risque faible, <code>1</code> = risque élevé).
+  </p>
+  <ul>
+    <li><strong>Valeurs manquantes :</strong> 0 valeur manquante sur l'ensemble des 14 colonnes.</li>
+    <li><strong>Doublons :</strong> 1 enregistrement dupliqué identifié et supprimé, aboutissant à <strong>302 observations uniques</strong>.</li>
+    <li><strong>Équilibre des classes :</strong> 164 patients en classe <code>1</code> (54,3 %) et 138 patients en classe <code>0</code> (45,7 %).</li>
+    <li><strong>Fichier secondaire (<code>o2Saturation.csv</code>) :</strong> Contient 3 586 valeurs univariées de saturation en oxygène (min 96,5 %, moyenne 98,24 %, max 99,6 %) sans identifiant patient ni horodatage permettant une jointure rigoureuse avec les 303 patients. Il est donc documenté mais écarté de l'entraînement supervisé.</li>
+  </ul>
+
+  <h3>2.2 Description statistique et corrélations avec <code>output</code></h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Variable</th>
+        <th>Description clinique</th>
+        <th>Type</th>
+        <th>Min – Max</th>
+        <th>Moyenne (Médiane)</th>
+        <th>Corrélation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>age</code></td><td>Âge du patient (ans)</td><td>Continue</td><td>29 – 77</td><td>54,42 (55,5)</td><td>-0,2215</td></tr>
+      <tr><td><code>sex</code></td><td>Sexe (1=Homme, 0=Femme)</td><td>Binaire</td><td>0 – 1</td><td>0,68 (1,0)</td><td>-0,2836</td></tr>
+      <tr><td><code>cp</code></td><td>Type de douleur thoracique (0-3)</td><td>Ordinale</td><td>0 – 3</td><td>0,96 (1,0)</td><td><strong>+0,4321</strong></td></tr>
+      <tr><td><code>trtbps</code></td><td>Pression artérielle au repos (mm Hg)</td><td>Continue</td><td>94 – 200</td><td>131,60 (130,0)</td><td>-0,1463</td></tr>
+      <tr><td><code>chol</code></td><td>Cholestérol sérique (mg/dl)</td><td>Continue</td><td>126 – 564</td><td>246,50 (240,5)</td><td>-0,0814</td></tr>
+      <tr><td><code>fbs</code></td><td>Glycémie à jeun &gt; 120 mg/dl (1=Oui)</td><td>Binaire</td><td>0 – 1</td><td>0,15 (0,0)</td><td>-0,0268</td></tr>
+      <tr><td><code>restecg</code></td><td>ECG au repos (0-2)</td><td>Catégorielle</td><td>0 – 2</td><td>0,53 (1,0)</td><td>+0,1349</td></tr>
+      <tr><td><code>thalachh</code></td><td>Fréquence cardiaque max atteinte (bpm)</td><td>Continue</td><td>71 – 202</td><td>149,57 (152,5)</td><td><strong>+0,4200</strong></td></tr>
+      <tr><td><code>exng</code></td><td>Angine induite par l'exercice (1=Oui)</td><td>Binaire</td><td>0 – 1</td><td>0,33 (0,0)</td><td><strong>-0,4356</strong></td></tr>
+      <tr><td><code>oldpeak</code></td><td>Dépression du segment ST (mm)</td><td>Continue</td><td>0,0 – 6,2</td><td>1,04 (0,8)</td><td><strong>-0,4291</strong></td></tr>
+      <tr><td><code>slp</code></td><td>Pente du segment ST (0-2)</td><td>Ordinale</td><td>0 – 2</td><td>1,40 (1,0)</td><td>+0,3439</td></tr>
+      <tr><td><code>caa</code></td><td>Nombre de vaisseaux majeurs (0-4)</td><td>Discrète</td><td>0 – 4</td><td>0,72 (0,0)</td><td><strong>-0,4090</strong></td></tr>
+      <tr><td><code>thall</code></td><td>Thalassémie (0-3)</td><td>Catégorielle</td><td>0 – 3</td><td>2,31 (2,0)</td><td>-0,3431</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <img src="/charts/01_correlation_heatmap.png" alt="Matrice de corrélation Seaborn" />
+    <figcaption>Figure 1 — Matrice de corrélation de Pearson entre les 13 variables cliniques et la cible <code>output</code>.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/charts/02_eda_distributions.png" alt="Distributions exploratoires Seaborn" />
+    <figcaption>Figure 2 — Répartition de la cible, douleur thoracique (<code>cp</code>), fréquence cardiaque max (<code>thalachh</code>) et relation âge/fréquence.</figcaption>
+  </figure>
+
+  <h2>3. Modélisation et justification du modèle choisi</h2>
+  <p>
+    Le jeu de données nettoyé (302 patients) a été scindé de manière stratifiée (<code>stratify=y</code>, <code>random_state=42</code>) en un ensemble d'apprentissage de <strong>241 patients (80 %)</strong> et un ensemble de test de <strong>61 patients (20 %)</strong>. Quatre modèles ont été comparés par validation croisée stratifiée à 5 plis puis évalués sur le jeu de test :
+  </p>
+  <ul>
+    <li><strong>Random Forest</strong> (<code>n_estimators=100, max_depth=3, criterion='gini'</code>) — <em>Modèle retenu</em>.</li>
+    <li><strong>K-Nearest Neighbors (KNN)</strong> (<code>StandardScaler + n_neighbors=11</code>).</li>
+    <li><strong>Arbre de Décision</strong> (<code>criterion='entropy', max_depth=5</code>).</li>
+    <li><strong>Régression Logistique</strong> (<code>StandardScaler + C=1.0</code>).</li>
+  </ul>
+  <p>
+    Le modèle <strong>Random Forest</strong> a été retenu car il obtient simultanément la meilleure exactitude en validation croisée (<strong>84,24 %</strong>), la meilleure aire sous la courbe ROC (<strong>AUC = 0,9134</strong>) et limite le sur-apprentissage grâce à l'agrégation de 100 arbres peu profonds (<code>max_depth=3</code>). Les variables les plus influentes sont <code>cp</code> (21,39 %), <code>thall</code> (15,09 %), <code>caa</code> (13,01 %) et <code>oldpeak</code> (12,68 %).
+  </p>
+
+  <h2>4. Évaluation du modèle et interprétation</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Modèle</th>
+        <th>Exactitude CV (5-fold)</th>
+        <th>Exactitude Test</th>
+        <th>Précision</th>
+        <th>Rappel</th>
+        <th>F1-Score</th>
+        <th>ROC-AUC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight"><td>Random Forest (Retenu)</td><td>84,24 %</td><td>81,97 %</td><td>77,50 %</td><td>93,94 %</td><td>84,93 %</td><td>0,9134</td></tr>
+      <tr><td>K-Nearest Neighbors (k=11)</td><td>80,11 %</td><td>81,97 %</td><td>77,50 %</td><td>93,94 %</td><td>84,93 %</td><td>0,8869</td></tr>
+      <tr><td>Arbre de Décision (depth=5)</td><td>77,17 %</td><td>83,61 %</td><td>78,05 %</td><td>96,97 %</td><td>86,49 %</td><td>0,8241</td></tr>
+      <tr><td>Régression Logistique</td><td>81,34 %</td><td>78,69 %</td><td>76,32 %</td><td>87,88 %</td><td>81,69 %</td><td>0,8647</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    Sur les 61 patients du jeu de test, la matrice de confusion du modèle Random Forest présente <strong>19 vrais négatifs, 9 faux positifs, 2 faux négatifs et 31 vrais positifs</strong>. Le rappel élevé (<strong>93,94 %</strong>) est crucial en contexte médical afin de minimiser le nombre de patients à risque non détectés.
+  </p>
+
+  <figure>
+    <img src="/charts/04_confusion_roc.png" alt="Matrice de confusion et courbes ROC" />
+    <figcaption>Figure 3 — Matrice de confusion du modèle retenu et comparaison des courbes ROC sur le jeu de test.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="/charts/05_residuals_feature_importance.png" alt="Graphique résiduel et importance des variables" />
+    <figcaption>Figure 4 — Graphique résiduel (<code>y_réel - P_prédit</code>) et importance relative des 13 variables cliniques.</figcaption>
+  </figure>
+
+  <h2>5. Déploiement du modèle (API Flask + Application Web)</h2>
+  <p>
+    Le modèle entraîné est sauvegardé au format Joblib (<code>model/heart_model.joblib</code>) et exposé par l'API Flask (<code>app.py</code>) via les routes <code>GET /health</code>, <code>GET /model-info</code> et <code>POST /predict</code>. Chaque requête <code>POST /predict</code> valide strictement les 13 paramètres cliniques (type, présence et bornes physiologiques) avant de retourner la classe prédite, la probabilité en pourcentage et le niveau de risque (<code>Faible</code>, <code>Modéré</code>, <code>Élevé</code>).
+  </p>
+  <pre>curl -X POST http://localhost:5001/predict \
+  -H "Content-Type: application/json" \
+  -d '{"age":54,"sex":1,"cp":2,"trtbps":135,"chol":240,"fbs":0,"restecg":1,"thalachh":168,"exng":0,"oldpeak":0.4,"slp":2,"caa":0,"thall":2}'</pre>
+  <p>
+    L'application web cliente en français interroge directement l'API Flask via <code>fetch()</code>, propose des profils cliniques pré-remplis, contrôle la validité des saisies et affiche clairement le diagnostic probabiliste ainsi que les éventuels messages d'erreur retournés par le serveur.
+  </p>
+
+  <h2>6. Conclusion et pistes d'amélioration</h2>
+  <p>
+    Le système développé répond à l'ensemble des exigences du cahier des charges : analyse exploratoire documentée, comparaison méthodique de modèles de classification, évaluation multi-métriques avec analyse des résidus, API REST robuste et application web fonctionnelle.
+  </p>
+  <ul>
+    <li><strong>Élargissement de la cohorte :</strong> Collecter des données multi-hospitalières plus volumineuses pour améliorer la stabilité statistique.</li>
+    <li><strong>Calibration et seuil clinique :</strong> Ajuster le seuil de probabilité selon le protocole médical (privilégier le rappel en pré-dépistage).</li>
+    <li><strong>Explicabilité locale (SHAP) :</strong> Afficher l'impact individuel de chaque paramètre clinique pour justifier chaque prédiction auprès du médecin.</li>
+    <li><strong>Conteneurisation Docker :</strong> Déployer Flask avec Gunicorn derrière un reverse proxy Nginx pour un environnement de production.</li>
+  </ul>
+</body>
+</html>

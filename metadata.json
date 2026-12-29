@@ -1,0 +1,6 @@
+{
+  "name": "CardioPredict — Prédiction de Crise Cardiaque",
+  "description": "Application clinique de Machine Learning (Random Forest, KNN, Arbre de Décision) avec API REST Flask et rapport complet pour la prédiction du risque de crise cardiaque.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
